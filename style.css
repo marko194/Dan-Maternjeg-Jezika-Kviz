@@ -1,0 +1,339 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #2c2c2c;
+    background-color: #e6d78b; 
+    background-image: linear-gradient(
+        180deg,
+        #e1d0a7 0%,
+        #f0cd7d 50%,
+        #cdb53d 100%
+    );
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    /* Centriranje kviza */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 60px; /* prostor za header */
+}
+
+/* ===== HEADER ===== */
+.header {
+    position: fixed; /* fiksni header na vrhu */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 90px;
+    display:flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #8b0000; 
+    color: white;
+    font-size: 20px;
+    z-index: 1000;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+}
+
+.spojnica {
+    height: 50px;
+    background-color: rgb(17, 88, 116);
+    text-shadow:
+ -1px 0 black,
+  1px 0 black,
+  0 -1px black,
+  0  1px black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border-radius: 6px;
+    color: white;
+    font-weight: bold;
+    border: 2px solid black;
+}
+
+.TemaZaSpojnice {
+    width: 100%;
+    max-width: 500px;
+    height: 40px;
+
+    font-size: 15px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    border-radius: 10px;
+    border: 2px solid black;
+    font-family: Georgia, "Times New Roman", serif;
+
+     background-color: #fffdf8;
+    margin-bottom: 20px;
+}
+
+.kontejnerZaSpojnice {
+    width: 90%;
+    max-width: 500px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    background-color: none;
+
+    padding-top: 40px;
+    box-sizing: border-box;
+}
+
+.kontejnerZaSpojnice2 {
+    width: 100%;
+   background-color:none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+   padding:10px;
+    box-sizing: border-box;
+    margin-top:-8px;
+}
+
+.menu {
+    position:absolute;
+    left:20px;
+    width:40px;
+    height:40px;
+}
+
+.slikaJezikNasNasusni
+{
+    width:260px;
+    height:130px;
+}
+
+.kontejner {
+   width:100%;
+   height:100%;
+   gap:25px;
+   display:flex;
+   justify-content: center;
+   align-items:center;
+   flex-direction: column;
+  /* background-color:black;*/
+   margin-top:32px;
+}
+.selected {
+    background-color: orange;
+}
+
+.tacno {
+    background-color: #07612d;
+    color: white;
+}
+
+.netacno {
+    background-color: red;
+    color: white;
+}
+
+.zakljucano {
+    pointer-events: none;
+}
+
+.pocni {
+    border:1px solid black;
+     width: 50%;
+    display:flex;
+    align-items:center;
+    justify-content: center;
+    max-width:300px;
+    color:white;
+    font-size:32px;
+    border-radius: 10px;
+     background-color:#389349;
+       height:50px;
+}
+
+.brojPitanja {
+    width: 60%;
+    border:1px solid black;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    max-width:300px;
+    border-radius: 10px;
+     background-color: #fffdf8;
+       height:80px;
+       font-weight:bold;
+       font-size:22px;
+}
+/* ===== GLAVNI KONTEJNER ===== */
+.div1 {
+    width: 90%;
+    max-width: 500px;
+    padding: 20px;
+    background-color: #fffdf8;
+    border-radius: 10px;
+    border: 1px solid #ddd2c3;
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    border:1px solid black;
+}
+
+/* ===== PITANJE ===== */
+.pitanje {
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #c4b7a6;
+    padding-bottom: 10px;
+}
+
+/* ===== ODGOVORI ===== */
+.answers {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.answer-btn {
+    text-shadow:
+        -1px -1px 0 #000,
+         1px -1px 0 #000,
+        -1px  1px 0 #000,
+         1px  1px 0 #000;
+    width: 100%;
+    padding: 14px;
+    border: 1px solid black;
+    font-size: 16px;
+   font-family: Georgia, "Times New Roman", serif;
+    border-radius: 8px;
+    background-color: #51a761;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.answer-btn:hover {
+    background-color: #dac720;
+}
+
+.answer-btn {
+    transition: all 0.3s ease;
+}
+
+.answer-btn.tacan {
+    background-color: #0b3d0b;
+    color: white;
+    transform: scale(1.12);
+    box-shadow: 0 0 15px rgba(11, 61, 11, 0.8);
+}
+
+.answer-btn.netacan {
+    background-color: #5a0f0f;
+    color: white;
+    transform: scale(1.0);
+    box-shadow: 0 0 15px rgba(90, 15, 15, 0.8);
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    50% { transform: translateX(4px); }
+    75% { transform: translateX(-4px); }
+    100% { transform: translateX(0); }
+}
+
+.answer-btn.netacan {
+    animation: shake 0.8s ease;
+}
+
+.meni_traka {
+    left:0px;
+    top:0px;
+    position:absolute;
+  height:100vh;
+  display: none;
+  align-items:center;
+  flex-direction: column;
+  background-color:white;
+  max-width:200px;
+  z-index: 0;
+  padding-top: 100px;
+  gap:12px;
+  padding-left:20px;
+  padding-right:20px;
+}
+
+.linija {
+    border: none;
+    height: 2px;
+    background-color: black;
+    width: 100%;
+  /*  margin: 20px auto;*/
+}
+
+.QiA {
+    font-size: 20px;
+   font-family: Georgia, "Times New Roman", serif;
+}
+.spojnice {
+    font-size: 20px;
+   font-family: Georgia, "Times New Roman", serif;
+}
+
+.refresh {
+    position:absolute;
+    width:40px;
+    height:40px;
+    right:20px;
+}
+/* ===== TABLET / VEĆI EKRANI ===== */
+@media (min-width: 600px) {
+    .div1 {
+        padding: 30px;
+        border-radius: 12px;
+    }
+
+    .pitanje {
+        font-size: 24px;
+    }
+
+    .answer-btn {
+        font-size: 18px;
+        padding: 16px;
+    }
+}
+
+/* ===== DESKTOP ===== */
+@media (min-width: 1000px) {
+    .div1 {
+        max-width: 600px;
+        padding: 40px;
+    }
+    .header
+    {
+        height: 90px;
+    }
+    .pitanje {
+        font-size: 28px;
+    }
+
+    .answer-btn {
+        font-size: 20px;
+        padding: 18px;
+    }
+}
+
+
